@@ -2,36 +2,35 @@
 SPQUeryUtil now contains CamlBuilder which is designed to build CAML query without any CAML xml, but only code.
 
 To build CAML query by CamlBuilder:
-·
-using(SPSite site = new SPSite("http://mysiteurl"))
-{
-  using(SPWeb web = site.OpenWeb())
-  {
-    SPList listToQuery = web.Lists["myList"];
-    string query = CamlBuilder.BuildQuery(listToQuery, new And(new Eq("Status", "Completed"), new Eq("Id", "2")));
-  }
-}
-·
+
+    using(SPSite site = new SPSite("http://mysiteurl"))
+    {
+      using(SPWeb web = site.OpenWeb())
+      {
+        SPList listToQuery = web.Lists["myList"];
+        string query = CamlBuilder.BuildQuery(listToQuery, new And(new Eq("Status", "Completed"), new Eq("Id", "2")));
+      }
+    }
 
 1. Support [operators and joins](https://msdn.microsoft.com/en-us/library/office/ms467521.aspx) (not all currently):
-   ·
+   
     CamlBuilder.BuildQuery(listToQuery, new Eq("status", "Completed"))
-   ·
-   generates
-   · 
+   
+generates
+   
     <Where>
       <Eq>
         <FieldRef Name="Status"></FieldRef>
         <Value Type="Text">Completed</Value>
       </Eq>
     </Where>
-   · 
+ 
 2. Combine operators by joins:
-   ·
+
     CamlBulder.BuildQuery(listToQuery, new And(new Eq("status", "Completed"), new Eq("Id", "2"))
-   ·
-   generates:
-   ·
+
+generates:
+
     <Where>
       <And>
         <Eq>
@@ -44,14 +43,13 @@ using(SPSite site = new SPSite("http://mysiteurl"))
         </Eq>
       </And>
     </Where>
-   ·
 
-    if jion contains more than two child elements, join element will be nested automatically:
-    ·
+If jion contains more than two child elements, join element will be nested automatically:
+
     CamlBulder.BuildQuery(listToQuery, new And(new Eq("status", "Completed"), new Eq("title", "Task1"), new Eq("id", "1"))
-    ·
-    generates:
-    ·
+
+generates:
+
     <Where>
       <And>
         <And>
@@ -70,6 +68,6 @@ using(SPSite site = new SPSite("http://mysiteurl"))
         </Eq>
       </And>
     </Where>
-    ·
- 3. You need to specify the field name and the value only, for examle: new Eq("status", "Completed"), the field name is "status", 
+
+3. You need to specify the field name and the value only, for examle: `new Eq("status", "Completed")`, the field name is "status", 
  which is not case sensitive, CamlBuilder will handle everything to generate a valid CAML for this expression.
