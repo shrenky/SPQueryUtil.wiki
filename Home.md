@@ -1,4 +1,4 @@
-# SPQueryUtil
+# SPQueryUtil - CamlBuilder
 SPQUeryUtil now contains CamlBuilder which is designed to build CAML query without any CAML xml, but only code.
 
 To build CAML query by CamlBuilder:
@@ -12,8 +12,8 @@ To build CAML query by CamlBuilder:
       }
     }
 
-1. Support [operators and joins](https://msdn.microsoft.com/en-us/library/office/ms467521.aspx) (not all currently):
-   
+1, Support [operators and joins](https://msdn.microsoft.com/en-us/library/office/ms467521.aspx) (not all currently):
+
     CamlBuilder.BuildQuery(listToQuery, new Eq("status", "Completed"))
    
 generates
@@ -25,7 +25,7 @@ generates
       </Eq>
     </Where>
  
-2. Combine operators by joins:
+2, Combine operators by joins:
 
     CamlBulder.BuildQuery(listToQuery, new And(new Eq("status", "Completed"), new Eq("Id", "2"))
 
@@ -44,7 +44,7 @@ generates:
       </And>
     </Where>
 
-If jion contains more than two child elements, join element will be nested automatically:
+If join contains more than two child elements, join element will be nested automatically:
 
     CamlBulder.BuildQuery(listToQuery, new And(new Eq("status", "Completed"), new Eq("title", "Task1"), new Eq("id", "1"))
 
@@ -69,5 +69,5 @@ generates:
       </And>
     </Where>
 
-3. You need to specify the field name and the value only, for examle: `new Eq("status", "Completed")`, the field name is "status", 
+3, You need to specify the field name and the value only, for examle: `new Eq("status", "Completed")`, the field name is "status", 
  which is not case sensitive, CamlBuilder will handle everything to generate a valid CAML for this expression.
